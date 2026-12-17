@@ -148,14 +148,14 @@
         <div class="section-heading">
           <div class="eyebrow">Quantitative results</div>
           <h2>Thermal-aware control changes both the battery trajectory and engine operation</h2>
-          <p>Representative baseline: 30 repeated CLTC-P cycles, 35°C ambient temperature, initial SOC 0.60, ECMS equivalence factor 1.6, and thermal penalty weight 5.0.</p>
+          <p>The reported strategy comparison uses the same 12.04 km simulated segment and evaluation method at 35°C ambient temperature, with initial SOC 0.60, ECMS equivalence factor 1.6, and Thermal ECMS penalty weight 5.0.</p>
         </div>
 
         <div class="evidence-flow" aria-label="Simulation evidence structure">
-          <article><span>01 · Protocol</span><strong>30× CLTC-P · 35°C · initial SOC 0.60</strong></article>
+          <article><span>01 · Protocol</span><strong>12.04 km reported segment · 35°C · initial SOC 0.60</strong></article>
           <article><span>02 · Evidence</span><strong>SOC, temperature, engine-power, and battery-power traces</strong></article>
-          <article><span>03 · Metrics</span><strong>Equivalent fuel, final SOC, and peak temperature</strong></article>
-          <article><span>04 · Limitation</span><strong>Fuel values require terminal-SOC context</strong></article>
+          <article><span>03 · Metrics</span><strong>Fuel, electrical energy, final SOC, and peak temperature</strong></article>
+          <article><span>04 · Interpretation</span><strong>Judge energy, SOC, and thermal behavior together</strong></article>
         </div>
 
         <div class="gallery gallery-contained">
@@ -164,15 +164,15 @@
 
         <div class="table-wrap result-table-wrap">
           <table class="data-table results-table">
-            <thead><tr><th>Strategy</th><th>Equivalent fuel consumption</th><th>Final SOC</th><th>Peak battery temperature</th></tr></thead>
+            <thead><tr><th>Strategy</th><th>Fuel</th><th>Electrical energy</th><th>Comprehensive fuel</th><th>Final SOC</th><th>Peak battery temperature</th></tr></thead>
             <tbody>
-              <tr><td>CD-CS</td><td>7.05 L/100 km</td><td>0.569</td><td>35.3°C</td></tr>
-              <tr><td>ECMS</td><td>22.32 L/100 km</td><td>0.694</td><td>36.5°C</td></tr>
-              <tr><td><strong>Thermal ECMS</strong></td><td><strong>14.09 L/100 km</strong></td><td><strong>0.612</strong></td><td><strong>35.0°C</strong></td></tr>
+              <tr><td>CD-CS</td><td>0.00 L/100 km</td><td>14.09 kWh/100 km</td><td>7.05 L/100 km</td><td>0.569</td><td>35.3°C</td></tr>
+              <tr><td>ECMS</td><td>43.56 L/100 km</td><td>−42.48 kWh/100 km</td><td>22.32 L/100 km</td><td>0.694</td><td>36.5°C</td></tr>
+              <tr><td><strong>Thermal ECMS</strong></td><td><strong>16.72 L/100 km</strong></td><td><strong>−5.26 kWh/100 km</strong></td><td><strong>14.09 L/100 km</strong></td><td><strong>0.612</strong></td><td><strong>35.0°C</strong></td></tr>
             </tbody>
           </table>
         </div>
-        <div class="insight-box"><strong>Interpretation.</strong> Under this parameter set, Thermal ECMS held the lowest peak temperature and finished closest to the initial SOC among the online cases. Because terminal SOC differs, the fuel values should not be treated as a fair charge-sustaining efficiency ranking without matched terminal SOC or an explicit correction.</div>
+        <div class="insight-box"><strong>Interpretation.</strong> The report defines comprehensive fuel as fuel plus electrical and cooling energy converted with a factor of 0.5, so the strategies are assessed on a common energy basis. Thermal ECMS reduced large battery-current operation, held the lowest peak temperature, and ended closest to the initial SOC among the online cases. The result is therefore a multi-objective comparison, not a ranking based on direct fuel use alone.</div>
 
         <div class="detail-section embedded-section dp-section">
           <div class="section-heading">
@@ -183,6 +183,16 @@
           <div class="gallery gallery-contained">
             <figure><img src="../assets/phev-dp-comparison.png" alt="Dynamic programming and Thermal ECMS comparison of SOC, battery temperature and engine power"><figcaption>Global dynamic-programming reference compared with the causal Thermal ECMS controller.</figcaption></figure>
           </div>
+          <div class="table-wrap result-table-wrap">
+            <table class="data-table results-table">
+              <thead><tr><th>Strategy</th><th>Comprehensive fuel</th><th>Role in the study</th></tr></thead>
+              <tbody>
+                <tr><td>Thermal ECMS</td><td>13.98 L/100 km</td><td>Causal online strategy</td></tr>
+                <tr><td><strong>Dynamic programming</strong></td><td><strong>7.05 L/100 km</strong></td><td>Offline global reference</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="insight-box"><strong>Benchmark result.</strong> Under the same vehicle model, initial state, driving condition, and energy-conversion method, dynamic programming reduced comprehensive fuel by approximately 49.6% relative to Thermal ECMS. This quantifies the value of full-cycle preview, while the offline computation and future-cycle knowledge prevent direct real-time deployment.</div>
         </div>
       </div>
     </section>
