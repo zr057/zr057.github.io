@@ -16,7 +16,7 @@
         <div class="eyebrow">Mobile robotics · Multi-sensor localization · Motion planning</div>
         <h1>FollowMe Autonomous Shopping Cart</h1>
         <p class="detail-lead">A team-built indoor mobile-robot system that connects target localization, global-local planning, autonomous following, and dynamic obstacle avoidance in one ROS workflow.</p>
-        <div class="detail-meta"><span>Undergraduate innovation project</span><span>Team collaboration</span><span>ROS mobile robotics</span></div>
+        <div class="detail-meta"><span>Undergraduate innovation project</span><span>Project lead</span><span>ROS mobile robotics</span></div>
         <div class="hero-actions">
           <a class="button" href="#system">View system</a>
           <a class="button secondary" href="https://github.com/zr057/follow-me-shopping-robot">View GitHub repository</a>
@@ -59,7 +59,7 @@
         <div class="section-heading">
           <div class="eyebrow">System architecture</div>
           <h2>A closed loop from sensing to motion</h2>
-          <p>Each module has a clear role, while ROS topics connect target state, robot pose, planning, and chassis commands.</p>
+          <p>Each module has a clear role, while ROS topics connect target state, robot pose, planning, and chassis commands. The integrated platform used C++ sensor interfaces and STM32 chassis control; MATLAB supported algorithm studies.</p>
         </div>
         <div class="followme-route" aria-label="System data flow">
           <article><span>01 · Sense</span><h3>LiDAR · IMU · UWB</h3><p>Observe the environment, robot motion, target bearing, and target distance.</p></article>
@@ -71,6 +71,18 @@
           <article><span>04 · Act</span><h3>Ackermann control</h3><p>Convert velocity commands into steering and encoder-based closed-loop drive control.</p></article>
         </div>
         <div class="followme-node-flow"><strong>ROS software flow</strong><code>/uwb_imu_node</code><b>→</b><code>/uwb_tracker</code><b>→</b><code>/follower</code><b>→</b><code>/move_base</code></div>
+        <div class="detail-grid embedded-section">
+          <article class="detail-panel compact-panel">
+            <div class="eyebrow">Original research system</div>
+            <h2>ROS, C++ interfaces, embedded control, and MATLAB studies</h2>
+            <p>The physical system used a ROS distributed architecture for sensor data, target tracking, navigation, and control coordination. A C++ ROS driver parsed UWB serial data, STM32 handled low-level steering and drive control, and MATLAB was used for A* and DWA algorithm experiments.</p>
+          </article>
+          <article class="detail-panel compact-panel">
+            <div class="eyebrow">Public code scope</div>
+            <h2>A readable Python reference reconstruction</h2>
+            <p>The GitHub repository presents compact Python implementations of the planning logic and regression tests. They make the methods inspectable without claiming to be the archived historical ROS packages or chassis firmware.</p>
+          </article>
+        </div>
       </div>
 
       <div class="container detail-section">
@@ -129,7 +141,7 @@
         <div class="section-heading">
           <div class="eyebrow">Autonomous following</div>
           <h2>From target position to motion command</h2>
-          <p>Two vehicle-mounted UWB base stations received signals from one target-worn tag. AoA supplied relative bearing, ranging supplied distance, and the front/rear receiver strategy extended directional coverage around the robot. LiDAR-based local planning remained active for unexpected obstacles.</p>
+          <p>Two vehicle-mounted UWB receivers obtained signals from one target-worn tag. AoA/PDOA supplied relative bearing, module ranging supplied distance, and the front/rear arrangement extended directional coverage around the robot. The page does not treat this two-receiver setup as three-anchor TOA trilateration. LiDAR-based local planning remained active for unexpected obstacles.</p>
         </div>
         <div class="process-grid">
           <article class="process-step"><span>01</span><h3>Acquire &amp; filter</h3><p>Match the tag, solve bearing and distance, then smooth the target state with variable-step Kalman filtering.</p></article>
