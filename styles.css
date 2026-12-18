@@ -168,6 +168,7 @@ section { padding: 72px 0; }
 .project-tags-label { margin: 1px 0 8px; color: #71869a; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
 .project-link { font-weight: 750; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .project-result { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; margin: 0 0 20px !important; padding: 12px 14px; border-radius: 9px; background: #edf5fa; color: #3f5870 !important; font-size: .88rem; }
 .project-result strong { color: var(--navy); }
 .shopping-cover img { padding: 24px !important; background: #eef3f6 !important; }
@@ -234,6 +235,8 @@ section { padding: 72px 0; }
 }
 
 .profile-card > p { color: var(--muted); }
+.technical-toolkit-card { max-width: none; }
+.technical-toolkit-card .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
 .skill-groups { display: grid; gap: 15px; margin-top: 22px; }
 .skill-groups p { margin: 0; }
 .skill-groups strong { display: block; margin-bottom: 3px; color: var(--navy); }
@@ -409,6 +412,7 @@ section { padding: 72px 0; }
   .project-card, .detail-grid { grid-template-columns: 1fr; }
   .experience-grid { grid-template-columns: 1fr; }
   .profile-details-grid { grid-template-columns: 1fr; }
+  .technical-toolkit-card .skill-groups { grid-template-columns: 1fr; }
   .contact-panel { align-items: flex-start; flex-direction: column; }
   .education-row { flex-direction: column; gap: 12px; }
   .highlight-grid { grid-template-columns: 1fr; gap: 15px; }
