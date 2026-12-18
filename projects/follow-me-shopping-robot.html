@@ -14,7 +14,7 @@
       <div class="container">
         <a class="back-link" href="../index.html#research">← Back to projects</a>
         <div class="eyebrow">Mobile robotics · Multi-sensor localization · Motion planning</div>
-        <h1>FollowMe Autonomous Shopping Cart</h1>
+        <h1>Multimodal Autonomous Following Shopping Cart</h1>
         <p class="detail-lead">A team-built indoor mobile-robot system that connects target localization, global-local planning, autonomous following, and dynamic obstacle avoidance in one ROS workflow.</p>
         <div class="detail-meta"><span>Undergraduate innovation project</span><span>Project lead</span><span>ROS mobile robotics</span></div>
         <div class="hero-actions">
@@ -42,16 +42,16 @@
 
       <div class="container detail-section detail-grid" id="overview">
         <div class="detail-panel compact-panel">
-          <div class="eyebrow">Project overview</div>
-          <h2>One technical route, developed across two platforms</h2>
-          <p>The project began with a conventional green folding cart. It served as the physical prototype for motorized drive installation, LiDAR placement, embedded control, onboard computing, and ROS communication.</p>
-          <p>The final Ackermann platform provided a repeatable base for deploying the complete software chain. The research focus remained the same throughout: connect perception, target positioning, path planning, obstacle avoidance, and chassis control into a working follow-me system.</p>
+          <div class="eyebrow">Research question</div>
+          <h2>Stable following requires sensing, planning, and control to work as one loop</h2>
+          <p>The target moves continuously, UWB measurements fluctuate, indoor obstacles change the available route, and an Ackermann platform cannot turn in place. The project therefore connects target-state estimation, global-local planning, obstacle avoidance, and chassis control rather than evaluating each module in isolation.</p>
+          <p>My role focused on technical-route coordination, path-planning development, system integration, physical testing, and quantitative analysis within a five-member team.</p>
           <div class="chips">
             <span class="chip">Motorized drive</span><span class="chip">LiDAR</span><span class="chip">Embedded control</span><span class="chip">ROS</span>
           </div>
         </div>
         <div class="gallery gallery-contained">
-          <figure><img src="../assets/followme-prototype.png" alt="Green folding-cart prototype with a mounted LiDAR"><figcaption>Initial shopping-cart prototype used for drive-system, LiDAR, and onboard-hardware integration.</figcaption></figure>
+          <figure><img src="../assets/followme-prototype.png" alt="Green autonomous shopping-cart prototype"><figcaption>Green shopping-cart research prototype.</figcaption></figure>
         </div>
       </div>
 
@@ -64,7 +64,7 @@
         <div class="followme-route" aria-label="System data flow">
           <article><span>01 · Sense</span><h3>LiDAR · IMU · UWB</h3><p>Observe the environment, robot motion, target bearing, and target distance.</p></article>
           <i aria-hidden="true">→</i>
-          <article><span>02 · Estimate</span><h3>Robot &amp; target state</h3><p>Localize the robot and stabilize the UWB target estimate with variable-step Kalman filtering.</p></article>
+          <article><span>02 · Estimate</span><h3>Target state</h3><p>Stabilize the UWB target estimate with variable-step Kalman filtering based on measurement timestamps.</p></article>
           <i aria-hidden="true">→</i>
           <article><span>03 · Plan</span><h3>A* global · DWA local</h3><p>Generate an efficient global route and react to nearby static or moving obstacles.</p></article>
           <i aria-hidden="true">→</i>
@@ -94,8 +94,8 @@
             <div class="followme-specs">
               <span><strong>Jetson Orin NX</strong>ROS and algorithm execution</span>
               <span><strong>STM32F407</strong>Steering and drive control</span>
-              <span><strong>16-line LiDAR + IMU</strong>Mapping and robot localization</span>
-              <span><strong>2 UWB bases + 1 tag</strong>Target bearing and distance</span>
+              <span><strong>16-line LiDAR + IMU</strong>Obstacle and motion sensing</span>
+              <span><strong>2 UWB receivers + 1 tag</strong>Target bearing and distance</span>
               <span><strong>Ackermann chassis</strong>Trajectory execution</span>
               <span><strong>Wheel encoders</strong>Closed-loop speed feedback</span>
             </div>
@@ -134,7 +134,7 @@
           <div><strong>−53.09%</strong><span>Cumulative turning angle</span></div>
           <div><strong>−1.26%</strong><span>Average path length</span></div>
         </div>
-        <p class="status">In the 45×45 grid environment, explored nodes decreased from 785 to 202, runtime from 0.1321 s to 0.0473 s, and cumulative turning angle from 540° to 218.68°.</p>
+        <p class="status">The percentages above are averages across the reported 15×15, 30×30, and 45×45 maps. In the 45×45 case specifically, explored nodes decreased from 785 to 202 (−74.27%), runtime from 0.1321 s to 0.0473 s, and cumulative turning angle from 540° to 218.68°.</p>
       </div>
 
       <div class="container detail-section">
