@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Undergraduate course design on coordinated energy and battery thermal management for a plug-in hybrid electric vehicle under the CLTC-P cycle.">
   <title>PHEV Energy &amp; Thermal Management | Rong Zhang</title>
-  <link rel="stylesheet" href="../styles.css?v=projects-github-2026-12">
+  <link rel="stylesheet" href="../styles.css?v=projects-github-2026-12-v2">
 </head>
 <body class="project-page-body">
   <header class="site-header">
     <nav class="nav">
       <a class="brand" href="../index.html">Rong Zhang</a>
-      <div class="nav-links"><a href="#overview">Overview</a><a href="#system">Method</a><a href="#results">Results</a><a href="#reproducibility">Code</a></div>
+      <div class="nav-links"><a href="#overview">Overview</a><a href="#system">Method</a><a href="#results">Results</a><a href="#links">Links</a></div>
     </nav>
   </header>
   <main class="project-detail-page phev-page">
@@ -78,24 +78,13 @@
 
         <div class="gallery two gallery-contained phev-model-gallery">
           <figure>
-            <img src="../assets/phev-powertrain.jpg" alt="Series PHEV powertrain structure with engine, generator, battery, inverter and traction motor">
-            <figcaption><strong>Series PHEV structure.</strong> The engine-generator set and battery share the DC bus that supplies the traction motor.</figcaption>
+            <img src="../assets/phev-system-architecture-en.svg?v=3" alt="English diagram of the coordinated PHEV energy and battery thermal management architecture">
+            <figcaption><strong>Coupled model.</strong> Energy flow, battery state, heat generation, and cooling demand are evaluated in one closed loop.</figcaption>
           </figure>
           <figure>
             <img src="../assets/phev-cltc-cycle.png" alt="CLTC-P driving cycle speed profile over 1800 seconds">
             <figcaption><strong>CLTC-P input.</strong> The 1,800 s cycle covers low-, medium-, and high-speed phases, with a peak speed of 114 km/h.</figcaption>
           </figure>
-        </div>
-
-        <div class="detail-section embedded-section">
-          <div class="section-heading">
-            <div class="eyebrow">Co-simulation architecture</div>
-            <h3>Coupled energy and thermal model</h3>
-            <p>Engine power, battery power, SOC, heat generation, cooling power, and ambient heat transfer form a closed evaluation loop. This makes temperature a control variable rather than a result checked only after simulation.</p>
-          </div>
-          <div class="gallery gallery-contained architecture-figure">
-            <figure><img src="../assets/phev-system-architecture-en.svg?v=3" alt="English diagram of the coordinated PHEV energy and battery thermal management architecture"><figcaption>Coordinated energy-management and battery-thermal model used in the course design.</figcaption></figure>
-          </div>
         </div>
 
         <div class="process-grid model-process">
@@ -151,13 +140,6 @@
           <p>The reported strategy comparison uses the same 12.04 km simulated segment and evaluation method at 35°C ambient temperature, with initial SOC 0.60, ECMS equivalence factor 1.6, and Thermal ECMS penalty weight 5.0.</p>
         </div>
 
-        <div class="evidence-flow" aria-label="Simulation evidence structure">
-          <article><span>01 · Protocol</span><strong>12.04 km reported segment · 35°C · initial SOC 0.60</strong></article>
-          <article><span>02 · Evidence</span><strong>SOC, temperature, engine-power, and battery-power traces</strong></article>
-          <article><span>03 · Metrics</span><strong>Fuel, electrical energy, final SOC, and peak temperature</strong></article>
-          <article><span>04 · Interpretation</span><strong>Judge energy, SOC, and thermal behavior together</strong></article>
-        </div>
-
         <div class="gallery gallery-contained">
           <figure><img src="../assets/phev-strategy-report.png" alt="SOC, battery temperature, engine power and battery power comparison for CD-CS, ECMS and Thermal ECMS"><figcaption>Time-domain comparison of the three online strategies across SOC, battery temperature, engine power, and battery power.</figcaption></figure>
         </div>
@@ -197,35 +179,22 @@
       </div>
     </section>
 
-    <section id="reflection">
+    <section id="links">
       <div class="container detail-grid detail-section reflection-grid">
         <article class="detail-panel compact-panel">
-          <div class="eyebrow">Engineering reflection</div>
-          <h3>Engineering lessons</h3>
-          <p>The most important lesson was that energy management cannot be judged by fuel consumption alone. Terminal SOC, battery temperature, constraint violations, and controller causality must be considered together. I also gained practical experience translating physical equations into a reproducible simulation, tuning interacting parameters, and interpreting results without overstating them.</p>
+          <h3>Engineering scope and limits</h3>
+          <p>The comparison shows why energy-management results must be interpreted with terminal SOC, battery temperature, constraint violations, and controller causality—not fuel use alone.</p>
+          <ul>
+            <li>Future comparisons should match terminal SOC more strictly.</li>
+            <li>Component maps and thermal parameters should be calibrated with measured vehicle data.</li>
+            <li>Additional cycles, temperatures, and HIL testing are needed before real-time deployment.</li>
+          </ul>
         </article>
         <aside class="detail-panel compact-panel">
-          <div class="eyebrow">Limitations &amp; next steps</div>
-          <h3>Limitations and next steps</h3>
-          <ul>
-            <li>Calibrate component maps with measured vehicle data.</li>
-            <li>Compare strategies at matched terminal SOC.</li>
-            <li>Validate across additional cycles and temperatures.</li>
-            <li>Move from simplified thermal dynamics to a higher-fidelity battery model.</li>
-            <li>Evaluate real-time feasibility through HIL testing.</li>
-          </ul>
+          <h3>Code and reproducibility</h3>
+          <p>The repository contains separate scripts for CD-CS, ECMS, parameter optimization, strategy comparison, and the dynamic-programming benchmark, together with dependencies and quick-start instructions.</p>
+          <p><a class="project-link" href="https://github.com/zr057/PHEV-Energy-Thermal-Management">Explore the GitHub repository</a></p>
         </aside>
-      </div>
-
-      <div class="container detail-section reproducibility-section" id="reproducibility">
-        <div class="section-heading">
-          <div class="eyebrow">Reproducibility</div>
-          <h2>Code and reproducibility</h2>
-          <p>The repository contains separate scripts for CD-CS, ECMS, parameter optimization, strategy comparison, and the dynamic-programming evaluation, together with dependency and quick-start instructions.</p>
-        </div>
-        <div class="hero-actions">
-          <a class="button" href="https://github.com/zr057/PHEV-Energy-Thermal-Management">Explore the repository</a>
-        </div>
       </div>
     </section>
   </main>
