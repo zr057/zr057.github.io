@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Rong Zhang — research in battery intelligence, energy management, and autonomous mobile robotics.">
   <title>Rong Zhang | Research Portfolio</title>
-  <link rel="stylesheet" href="styles.css?v=home-2026-12-research">
+  <link rel="stylesheet" href="styles.css?v=home-2026-12-research-v2">
 </head>
 <body>
   <header class="site-header">
@@ -47,7 +47,7 @@
       <div class="container">
         <div class="eyebrow">Selected work</div>
         <h2>Research and engineering projects</h2>
-        <p class="section-intro">Each project presents the research question, technical approach, individual contribution, and supporting evidence.</p>
+        <p class="section-intro">Each project page is organized around the research question, method, evidence, and my contribution.</p>
 
         <div class="project-list">
           <article class="project-card">
@@ -56,19 +56,15 @@
               <img class="plot" src="assets/battery-soh-result.png" alt="Cross-battery SOH prediction curves">
             </div>
             <div class="project-content">
-              <span class="project-number">Project 01</span>
               <div class="project-meta">Battery health · Research manuscript</div>
               <h3>Cross-Rate Lithium-Ion Battery SOH Prediction</h3>
-              <p>A GJO-TCN-Transformer transfer-learning framework that transfers degradation knowledge from public datasets to high-rate automotive pouch cells.</p>
-              <p class="contribution"><strong>My contribution:</strong> high-rate cell experiments, health-feature engineering, model development, transfer-learning validation, and first-author manuscript preparation.</p>
+              <p><strong>Research question:</strong> Can degradation knowledge learned from public cells transfer to self-collected high-rate pouch-cell data with limited target labels?</p>
+              <p class="contribution"><strong>My role:</strong> experiments, feature engineering, model development, transfer validation, and first-author manuscript preparation.</p>
               <p class="project-result"><strong>Key result</strong><span>0.319–0.444% MAPE across four cross-battery transfer settings</span></p>
               <div class="project-tags-label">Tools &amp; methods</div>
               <div class="project-tags">
-                <span class="tag">MATLAB</span>
-                <span class="tag">TCN</span>
-                <span class="tag">Transformer</span>
                 <span class="tag">Transfer learning</span>
-                <span class="tag">GJO</span>
+                <span class="tag">TCN–Transformer</span>
                 <span class="tag">SOH prediction</span>
               </div>
               <div class="project-actions">
@@ -83,22 +79,16 @@
               <img class="plot" src="assets/followme-final-platform.jpg" alt="Ackermann mobile robot used to develop and validate the autonomous following system">
             </div>
             <div class="project-content">
-              <span class="project-number">Project 02</span>
               <div class="project-meta">Mobile robotics · Planning and control</div>
               <h3>Multimodal Autonomous Following Shopping Cart</h3>
-              <p>A team-built system developed and validated on a Jetson-based Ackermann mobile robot, followed by transfer exploration on a shopping-cart application prototype.</p>
-              <p class="contribution"><strong>My contribution:</strong> project lead; technical-route coordination, A* planning development, A*/DWA integration, system debugging, physical testing, and quantitative analysis.</p>
+              <p><strong>Research question:</strong> How can a mobile robot follow a moving person reliably under noisy UWB measurements, dynamic obstacles, and Ackermann steering constraints?</p>
+              <p class="contribution"><strong>My role:</strong> project lead; planning development, system integration, physical testing, and quantitative analysis.</p>
               <p class="project-result"><strong>Physical test</strong><span>Mean following distance: 1.39 m, within the intended 1.0–1.5 m range</span></p>
               <div class="project-tags-label">Tools &amp; methods</div>
               <div class="project-tags">
-                <span class="tag">ROS / C++</span>
-                <span class="tag">MATLAB</span>
-                <span class="tag">UWB AoA</span>
-                <span class="tag">LiDAR–IMU</span>
-                <span class="tag">A*</span>
-                <span class="tag">DWA</span>
-                <span class="tag">Kalman filtering</span>
-                <span class="tag">Ackermann control</span>
+                <span class="tag">UWB + Kalman filtering</span>
+                <span class="tag">A* + DWA</span>
+                <span class="tag">ROS + STM32</span>
               </div>
               <div class="project-actions">
                 <a class="project-link" href="projects/follow-me-shopping-robot.html">View project</a>
@@ -112,19 +102,15 @@
               <img class="plot" src="assets/phev-system-architecture-en.svg?v=3" alt="Coordinated PHEV energy and battery thermal management architecture">
             </div>
             <div class="project-content">
-              <span class="project-number">Project 03</span>
               <div class="project-meta">Electrified vehicles · Control and optimization</div>
               <h3>PHEV Energy and Thermal Management</h3>
-              <p>A simulation and evaluation framework comparing CD-CS, ECMS, Thermal ECMS, and dynamic programming under the CLTC-P driving cycle.</p>
-              <p class="contribution"><strong>My contribution:</strong> vehicle-demand and component modeling, controller implementation, parameter studies, quantitative evaluation, and visualization.</p>
+              <p><strong>Engineering question:</strong> How should fuel use, battery SOC, and temperature be coordinated under the same PHEV driving demand?</p>
+              <p class="contribution"><strong>My role:</strong> vehicle and component modeling, controller implementation, parameter studies, evaluation, and visualization.</p>
               <div class="project-tags-label">Tools &amp; methods</div>
               <div class="project-tags">
-                <span class="tag">Python</span>
                 <span class="tag">ECMS</span>
-                <span class="tag">Dynamic programming</span>
                 <span class="tag">Thermal modeling</span>
-                <span class="tag">CLTC-P</span>
-                <span class="tag">SOC control</span>
+                <span class="tag">Dynamic programming</span>
               </div>
               <div class="project-actions">
                 <a class="project-link" href="projects/phev-energy-thermal.html">View project</a>
