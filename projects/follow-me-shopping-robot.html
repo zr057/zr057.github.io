@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="FollowMe autonomous shopping-cart research project by Rong Zhang: multi-sensor localization, path planning, autonomous following, and dynamic obstacle avoidance.">
   <title>FollowMe Autonomous Shopping Cart | Rong Zhang</title>
-  <link rel="stylesheet" href="../styles.css?v=projects-github-2026-12">
+  <link rel="stylesheet" href="../styles.css?v=projects-github-2026-12-v2">
 </head>
 <body class="project-page-body">
-  <header class="site-header"><nav class="nav"><a class="brand" href="../index.html">Rong Zhang</a><div class="nav-links"><a href="#overview">Overview</a><a href="#system">Method</a><a href="#validation">Results</a><a href="#application">Application</a></div></nav></header>
+  <header class="site-header"><nav class="nav"><a class="brand" href="../index.html">Rong Zhang</a><div class="nav-links"><a href="#overview">Overview</a><a href="#system">Method</a><a href="#validation">Results</a><a href="#links">Links</a></div></nav></header>
   <main class="project-detail-page followme-page">
     <div class="detail-hero followme-hero">
       <div class="container">
@@ -69,19 +69,6 @@
           <article><span>03 · Plan</span><h3>A* global · DWA local</h3><p>Generate an efficient global route and react to nearby static or moving obstacles.</p></article>
           <i aria-hidden="true">→</i>
           <article><span>04 · Act</span><h3>Ackermann control</h3><p>Convert velocity commands into steering and encoder-based closed-loop drive control.</p></article>
-        </div>
-        <div class="followme-node-flow"><strong>ROS software flow</strong><code>/uwb_imu_node</code><b>→</b><code>/uwb_tracker</code><b>→</b><code>/follower</code><b>→</b><code>/move_base</code></div>
-        <div class="detail-grid embedded-section">
-          <article class="detail-panel compact-panel">
-            <div class="eyebrow">Original research system</div>
-            <h3>Original research system</h3>
-            <p>The physical system used a ROS distributed architecture for sensor data, target tracking, navigation, and control coordination. A C++ ROS driver parsed UWB serial data, STM32 handled low-level steering and drive control, and MATLAB was used for A* and DWA algorithm experiments.</p>
-          </article>
-          <article class="detail-panel compact-panel">
-            <div class="eyebrow">Public code scope</div>
-            <h3>Public code scope</h3>
-            <p>The GitHub repository presents compact Python implementations of the planning logic and regression tests. They make the methods inspectable without claiming to be the archived historical ROS packages or chassis firmware.</p>
-          </article>
         </div>
       </div>
 
@@ -157,12 +144,6 @@
           <h2>Experimental results</h2>
           <p>The final evaluation separates four questions: whether target localization is smoother, navigation is repeatable, following distance remains controlled, and the robot can continue tracking around a moving obstacle.</p>
         </div>
-        <div class="evidence-flow" aria-label="Validation evidence structure">
-          <article><span>01 · Protocol</span><strong>3 routes × 3 UWB runs<br>10 navigation trials</strong></article>
-          <article><span>02 · Evidence</span><strong>Trajectories, distance behavior, and physical tests</strong></article>
-          <article><span>03 · Metrics</span><strong>Error, roughness, lateral offset, heading, and distance</strong></article>
-          <article><span>04 · Conclusion</span><strong>Stable following with recovery after turning transients</strong></article>
-        </div>
         <div class="gallery gallery-contained followme-evidence-chart">
           <figure><img loading="lazy" src="../assets/followme-validation-summary.svg" alt="English summary chart of UWB trajectory smoothing and following-distance stability"><figcaption>Experiment summary recreated from measured results; no illustrative or simulated values are used.</figcaption></figure>
         </div>
@@ -217,26 +198,22 @@
         </div>
       </div>
 
-      <div class="container detail-section detail-grid">
+      <div class="container detail-section detail-grid" id="links">
         <div class="detail-panel compact-panel">
-          <div class="eyebrow">Role in the team</div>
           <h3>My role in the team</h3>
           <p>As project lead, I coordinated the technical roadmap, module interfaces, experiment schedule, and final presentation. The core localization, planning, following, and control modules were developed, integrated, and debugged collaboratively by the project team.</p>
           <ul>
             <li>Coordinated the end-to-end technical route and project milestones.</li>
             <li>Contributed to A* development and A*/DWA integration with the team.</li>
             <li>Helped connect localization, planning, following, and chassis-control interfaces.</li>
-            <li>Organized simulation and physical validation with the team.</li>
-            <li>Contributed to quantitative positioning, trajectory, and following analysis.</li>
-            <li>Managed project documentation and final presentation materials.</li>
+            <li>Organized physical validation and quantitative result analysis.</li>
           </ul>
         </div>
         <aside class="detail-panel compact-panel">
-          <div class="eyebrow">Engineering lessons</div>
-          <h3>Engineering lessons</h3>
-          <p>The project demonstrated that autonomous robot performance depends not only on algorithms, but also on mechanical structure, sensor placement, coordinate calibration, communication latency, and chassis-control accuracy.</p>
-          <p>The Ackermann research platform enabled repeatable system-level validation. The subsequent shopping-cart application prototype extended the project toward drive conversion, sensor placement, and onboard integration.</p>
-          <p><a class="project-link" href="https://github.com/zr057/follow-me-shopping-robot">Explore the code and project documentation</a></p>
+          <h3>Code and project scope</h3>
+          <p>The physical system used ROS/C++, a C++ UWB serial driver, and STM32 chassis control. The public repository provides compact Python reconstructions of the planning logic and regression tests so the algorithms are easy to inspect; it does not claim to contain the archived ROS packages or chassis firmware.</p>
+          <p>The quantitative results come from the Ackermann research platform. The shopping-cart application prototype documents the later hardware-integration study.</p>
+          <p><a class="project-link" href="https://github.com/zr057/follow-me-shopping-robot">Explore the GitHub repository</a></p>
         </aside>
       </div>
     </section>
