@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Undergraduate course design on coordinated energy and battery thermal management for a plug-in hybrid electric vehicle under the CLTC-P cycle.">
   <title>PHEV Energy &amp; Thermal Management | Rong Zhang</title>
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=projects-compact-2026-12">
 </head>
 <body>
   <header class="site-header">
     <nav class="nav">
       <a class="brand" href="../index.html">Rong Zhang</a>
-      <div class="nav-links"><a href="#overview">Overview</a><a href="#system">System</a><a href="#strategies">Strategies</a><a href="#results">Results</a></div>
+      <div class="nav-links"><a href="#overview">Overview</a><a href="#system">Method</a><a href="#results">Results</a><a href="#reproducibility">Code</a></div>
     </nav>
   </header>
   <main class="project-detail-page phev-page">
     <div class="detail-hero phev-detail-hero">
       <div class="container">
-        <a class="back-link" href="../index.html#research">← Back to projects</a>
+        <a class="back-link" href="../index.html#research">Back to projects</a>
         <div class="eyebrow">Undergraduate course design · PHEV control · July 2026</div>
         <h1>Coordinated Energy and Battery Thermal Management for a PHEV</h1>
         <p class="detail-lead">An end-to-end Python simulation that connects vehicle dynamics, component efficiency, battery state, and thermal constraints to compare rule-based, real-time, and globally optimized control strategies under CLTC-P.</p>
@@ -49,12 +49,12 @@
         <div class="detail-grid detail-section project-intro-grid">
           <article class="detail-panel">
             <div class="eyebrow">Engineering question</div>
-            <h2>How should engine and battery power be allocated when SOC and temperature both matter?</h2>
+            <h3>Engineering question</h3>
             <p>A strategy that minimizes instantaneous fuel use may draw heavily on the battery, while a conservative strategy can protect SOC at the cost of fuel. At high ambient temperature, the controller must also limit thermal stress. This project treats energy consumption and battery temperature as a coupled control problem.</p>
           </article>
           <aside class="detail-panel">
             <div class="eyebrow">My work</div>
-            <h2>From equations to comparative simulation</h2>
+            <h3>My contribution</h3>
             <ul>
               <li>Built vehicle-demand and component-level models.</li>
               <li>Implemented CD-CS, ECMS, and Thermal ECMS.</li>
@@ -72,7 +72,7 @@
       <div class="container">
         <div class="section-heading">
           <div class="eyebrow">System architecture</div>
-          <h2>One simulation chain from the road load to battery temperature</h2>
+          <h2>Model and method</h2>
           <p>The model converts a prescribed speed trace into wheel power demand, distributes power across the series-hybrid powertrain, and updates battery SOC and temperature at each time step.</p>
         </div>
 
@@ -90,7 +90,7 @@
         <div class="detail-section embedded-section">
           <div class="section-heading">
             <div class="eyebrow">Co-simulation architecture</div>
-            <h2>Energy flow and heat generation are evaluated together</h2>
+            <h3>Coupled energy and thermal model</h3>
             <p>Engine power, battery power, SOC, heat generation, cooling power, and ambient heat transfer form a closed evaluation loop. This makes temperature a control variable rather than a result checked only after simulation.</p>
           </div>
           <div class="gallery gallery-contained architecture-figure">
@@ -111,7 +111,7 @@
       <div class="container">
         <div class="section-heading">
           <div class="eyebrow">Control strategy comparison</div>
-          <h2>Progressing from rules to optimization</h2>
+          <h2>Control strategies</h2>
           <p>Each controller answers the same power-allocation problem with a different level of system knowledge and computational demand.</p>
         </div>
         <div class="strategy-grid">
@@ -124,7 +124,7 @@
         <div class="detail-section embedded-section">
           <div class="section-heading">
             <div class="eyebrow">Parameter study</div>
-            <h2>Testing controller sensitivity instead of reporting one tuned case</h2>
+            <h3>Parameter study</h3>
           </div>
           <div class="table-wrap">
             <table class="data-table">
@@ -147,7 +147,7 @@
       <div class="container">
         <div class="section-heading">
           <div class="eyebrow">Quantitative results</div>
-          <h2>Thermal-aware control changes both the battery trajectory and engine operation</h2>
+          <h2>Results</h2>
           <p>The reported strategy comparison uses the same 12.04 km simulated segment and evaluation method at 35°C ambient temperature, with initial SOC 0.60, ECMS equivalence factor 1.6, and Thermal ECMS penalty weight 5.0.</p>
         </div>
 
@@ -177,7 +177,7 @@
         <div class="detail-section embedded-section dp-section">
           <div class="section-heading">
             <div class="eyebrow">Global benchmark</div>
-            <h2>Dynamic programming reveals the value of future-cycle information</h2>
+            <h3>Offline benchmark</h3>
             <p>The offline solution anticipates upcoming load using the full speed cycle. Thermal ECMS is causal and more suitable for online implementation, but cannot plan with the same horizon.</p>
           </div>
           <div class="gallery gallery-contained">
@@ -201,12 +201,12 @@
       <div class="container detail-grid detail-section reflection-grid">
         <article class="detail-panel compact-panel">
           <div class="eyebrow">Engineering reflection</div>
-          <h2>What this project taught me</h2>
+          <h3>Engineering lessons</h3>
           <p>The most important lesson was that energy management cannot be judged by fuel consumption alone. Terminal SOC, battery temperature, constraint violations, and controller causality must be considered together. I also gained practical experience translating physical equations into a reproducible simulation, tuning interacting parameters, and interpreting results without overstating them.</p>
         </article>
         <aside class="detail-panel compact-panel">
           <div class="eyebrow">Limitations &amp; next steps</div>
-          <h2>How I would extend the work</h2>
+          <h3>Limitations and next steps</h3>
           <ul>
             <li>Calibrate component maps with measured vehicle data.</li>
             <li>Compare strategies at matched terminal SOC.</li>
@@ -217,10 +217,10 @@
         </aside>
       </div>
 
-      <div class="container detail-section reproducibility-section">
+      <div class="container detail-section reproducibility-section" id="reproducibility">
         <div class="section-heading">
           <div class="eyebrow">Reproducibility</div>
-          <h2>Code, figures, and run instructions are available</h2>
+          <h2>Code and reproducibility</h2>
           <p>The repository contains separate scripts for CD-CS, ECMS, parameter optimization, strategy comparison, and the dynamic-programming evaluation, together with dependency and quick-start instructions.</p>
         </div>
         <div class="hero-actions">
