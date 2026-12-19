@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Rong Zhang's cross-rate lithium-ion battery SOH research: high-rate pouch-cell experiments, transfer learning, GJO-TCN-Transformer modeling, and cross-battery evaluation.">
   <title>Cross-Rate Battery SOH Prediction | Rong Zhang</title>
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=projects-compact-2026-12">
 </head>
 <body>
   <header class="site-header">
     <nav class="nav" aria-label="Primary navigation">
       <a class="brand" href="../index.html">Rong Zhang</a>
-      <div class="nav-links"><a href="#overview">Overview</a><a href="#experiment">Experiment</a><a href="#method">Method</a><a href="#results">Results</a><a href="#reproducibility">Reproducibility</a></div>
+      <div class="nav-links"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#publication">Publication</a></div>
     </nav>
   </header>
 
   <main class="project-detail-page battery-page">
     <div class="detail-hero battery-detail-hero">
       <div class="container">
-        <a class="back-link" href="../index.html#research">← Back to projects</a>
+        <a class="back-link" href="../index.html#research">Back to projects</a>
         <div class="eyebrow">Battery health · Transfer learning · First-author research</div>
         <h1>Cross-Rate Lithium-Ion Battery SOH Prediction</h1>
         <p class="detail-lead">A GJO-TCN-Transformer framework that transfers degradation knowledge from eight public cells to high-rate automotive pouch cells when full-life target data are limited.</p>
         <div class="detail-meta"><span>First-author research</span><span>Experimental + data-driven</span><span>Accepted Manuscript online</span></div>
         <div class="hero-actions">
           <a class="button" href="#results">View results</a>
-          <a class="button secondary" href="#method">Explore methodology</a>
+          <a class="button secondary" href="#method">View method</a>
         </div>
       </div>
     </div>
@@ -49,12 +49,12 @@
       <div class="container detail-grid detail-section">
         <div class="detail-panel compact-panel">
           <div class="eyebrow">Research problem</div>
-          <h2>Why cross-rate transfer matters</h2>
+          <h3>Research question</h3>
           <p>Fast-charging experiments are expensive and time-consuming, while models trained only on public low-rate or small-cell datasets may not generalize to large-format pouch cells. The study asks whether multi-source degradation knowledge can support accurate full-life SOH prediction with limited labeled high-rate data.</p>
         </div>
         <aside class="detail-panel compact-panel">
           <div class="eyebrow">My contribution</div>
-          <h2>From experiment to manuscript</h2>
+          <h3>My contribution</h3>
           <ul>
             <li>Conducted full-life high-rate aging tests on three pouch cells.</li>
             <li>Prepared the target dataset and engineered degradation-sensitive health features.</li>
@@ -67,7 +67,7 @@
       <div id="experiment" class="container detail-section">
         <div class="section-heading">
           <div class="eyebrow">Experimental evidence</div>
-          <h2>High-rate pouch-cell aging dataset</h2>
+          <h2>Experimental dataset</h2>
           <p>Three commercial LG NMC32 pouch cells were cycled in a temperature-controlled chamber. Voltage, current, capacity, and temperature were recorded across the aging process to form the target domain.</p>
         </div>
         <div class="gallery two gallery-contained battery-experiment-gallery">
@@ -79,7 +79,7 @@
       <div class="container detail-section split-section">
         <div>
           <div class="eyebrow">Data strategy</div>
-          <h2>Source and target domains</h2>
+          <h3>Data domains</h3>
           <p class="section-copy">The source domain supplies diverse degradation patterns. The laboratory target domain tests whether those patterns transfer across cell format and charging rate.</p>
         </div>
         <div class="table-wrap">
@@ -98,7 +98,7 @@
       <div id="method" class="container detail-section">
         <div class="section-heading">
           <div class="eyebrow">Modeling workflow</div>
-          <h2>From raw cycling data to target-cell prediction</h2>
+          <h2>Method</h2>
           <p>The workflow separates broad degradation-pattern learning from target-domain adaptation so that limited high-rate labels can be used efficiently.</p>
         </div>
         <div class="process-grid">
@@ -112,7 +112,7 @@
       <div class="container detail-section detail-grid">
         <div class="detail-panel compact-panel">
           <div class="eyebrow">Model architecture</div>
-          <h2>Complementary sequence modeling</h2>
+          <h3>Model architecture</h3>
           <div class="method-list">
             <article><strong>Temporal Convolutional Network</strong><p>Captures local degradation patterns with causal temporal convolutions.</p></article>
             <article><strong>Transformer Encoder</strong><p>Models long-range dependencies across the battery aging sequence.</p></article>
@@ -121,7 +121,7 @@
         </div>
         <aside class="detail-panel compact-panel">
           <div class="eyebrow">Transfer protocol</div>
-          <h2>Cross-cell validation</h2>
+          <h3>Transfer protocol</h3>
           <p>One target cell supplies limited fine-tuning data, with a 90%/10% training-validation split described in the project materials. The adapted model then predicts another cell's full SOH trajectory.</p>
           <p>Four directions were evaluated: Battery 1→2, Battery 1→3, Battery 2→1, and Battery 3→1.</p>
         </aside>
@@ -130,7 +130,7 @@
       <div id="results" class="container detail-section">
         <div class="section-heading">
           <div class="eyebrow">Quantitative evaluation</div>
-          <h2>Cross-battery prediction results</h2>
+          <h2>Results</h2>
           <p>The proposed GJO-TCN-Transformer reported the lowest MAE, RMSE, and MAPE among the three compared models in all four transfer settings.</p>
         </div>
         <div class="evidence-flow" aria-label="Evaluation evidence structure">
@@ -156,7 +156,7 @@
       <div class="container detail-section prediction-section">
         <div class="section-heading">
           <div class="eyebrow">Prediction evidence</div>
-          <h2>Full-life SOH trajectories</h2>
+          <h3>Prediction trajectories</h3>
           <p>Each plot compares the proposed model with TCN-Transformer and Transformer baselines against the measured SOH trajectory.</p>
         </div>
         <img class="plot-legend" src="../assets/battery-soh-legend.png" alt="Legend for SOH prediction plots">
@@ -168,10 +168,10 @@
         </div>
       </div>
 
-      <div id="reproducibility" class="container detail-section detail-grid">
+      <div id="scope" class="container detail-section detail-grid">
         <div class="detail-panel compact-panel">
           <div class="eyebrow">Research contribution</div>
-          <h2>What the study demonstrates</h2>
+          <h3>Research contribution</h3>
           <ul>
             <li>Multi-source pre-training can support cross-rate, cross-cell transfer.</li>
             <li>Local and long-range temporal modeling are combined in one architecture.</li>
@@ -181,15 +181,15 @@
         </div>
         <aside class="detail-panel compact-panel">
           <div class="eyebrow">Reproducibility</div>
-          <h2>Public scope and boundaries</h2>
+          <h3>Public scope and boundaries</h3>
           <p>Selected MATLAB scripts cover the proposed architecture, baseline models, GJO functions, evaluation utilities, and plotting workflow.</p>
           <p class="status">Raw laboratory data, third-party datasets, trained weights, and the research code are not distributed through this public page. The page therefore documents the methodology and reported evidence rather than offering full end-to-end reproduction.</p>
         </aside>
       </div>
 
-      <div class="container detail-section publication-note">
+      <div class="container detail-section publication-note" id="publication">
         <div class="eyebrow">Publication status</div>
-        <h2>Manuscript accepted</h2>
+        <h3>Publication</h3>
         <p><strong>Rong Zhang</strong>, Xilong Li, and Hai Wang. “Health Prediction of Lithium-ion Batteries via Cross-Rate Transfer Learning Based on a TCN-Transformer Model.” <em>Journal of The Electrochemical Society</em>, Accepted Manuscript published online on 16 Dec 2026. <a href="https://doi.org/10.1149/1945-7111/aecfb5">https://doi.org/10.1149/1945-7111/aecfb5</a></p>
         <p class="status"><strong>Access and reproducibility:</strong> The Accepted Manuscript was published online on 16 Dec 2026 through subscription access (non-open access). Research code and experimental data are not publicly released. Reproducibility materials may be shared with faculty members for academic review upon reasonable request, subject to advisor approval and data-use restrictions.</p>
       </div>
