@@ -15,7 +15,7 @@
         <a class="back-link" href="../index.html#research">Back to projects</a>
         <div class="eyebrow">Mobile robotics · Multi-sensor localization · Motion planning</div>
         <h1>Multimodal Autonomous Following Shopping Cart</h1>
-        <p class="detail-lead">A team-built indoor mobile-robot system developed and validated on a Jetson-based Ackermann research platform, then applied to a differential-drive shopping-cart prototype.</p>
+        <p class="detail-lead">A team-built indoor mobile-robot system combining MATLAB path-planning studies with ROS-based mapping, navigation, target following, and active obstacle avoidance.</p>
         <div class="detail-meta"><span>Undergraduate innovation project</span><span>Project lead</span><span>ROS mobile robotics</span></div>
         <div class="hero-actions">
           <a class="button" href="#system">View system</a>
@@ -29,7 +29,7 @@
         <div class="section-heading">
           <div class="eyebrow">Research-platform validation</div>
           <h2>Key results</h2>
-          <p>The complete workflow was deployed on the final mobile platform and evaluated through repeated indoor experiments.</p>
+          <p>Planning performance was evaluated in MATLAB, followed by repeated navigation, following, and obstacle-avoidance experiments on a ROS mobile-robot platform.</p>
         </div>
         <div class="result-strip">
           <div><strong>1.39 m</strong><span>Mean following distance · target 1.0–1.5 m</span></div>
@@ -44,14 +44,14 @@
         <div class="detail-panel compact-panel">
           <div class="eyebrow">Research question</div>
           <h3>Research question</h3>
-          <p>The target moves continuously, UWB measurements fluctuate, indoor obstacles change the available route, and an Ackermann platform cannot turn in place. The project therefore connects target-state estimation, global-local planning, obstacle avoidance, and chassis control rather than evaluating each module in isolation.</p>
+          <p>The target moves continuously, UWB measurements fluctuate, and indoor obstacles change the available route. The project therefore connects target-state estimation, global-local planning, obstacle avoidance, and motion control rather than evaluating each module in isolation.</p>
           <p>My role focused on technical-route coordination, path-planning development, system integration, physical testing, and quantitative analysis within a five-member team.</p>
           <div class="chips">
             <span class="chip">Motorized drive</span><span class="chip">LiDAR</span><span class="chip">Embedded control</span><span class="chip">ROS</span>
           </div>
         </div>
         <div class="gallery gallery-contained">
-          <figure><img src="../assets/followme-final-platform.jpg" alt="Jetson-based Ackermann mobile robot"><figcaption>Ackermann mobile robot used to develop and validate the complete autonomous-following workflow.</figcaption></figure>
+          <figure><img src="../assets/followme-final-platform.jpg" alt="ROS mobile robot used for physical validation"><figcaption>ROS mobile-robot platform used to validate autonomous navigation, target following, and obstacle avoidance.</figcaption></figure>
         </div>
       </div>
 
@@ -59,7 +59,7 @@
         <div class="section-heading">
           <div class="eyebrow">System architecture</div>
           <h2>System and method</h2>
-          <p>Each module has a clear role, while ROS topics connect target state, robot pose, planning, and chassis commands. The integrated platform used C++ sensor interfaces and STM32 chassis control; MATLAB supported algorithm studies.</p>
+          <p>MATLAB was used to develop and compare the improved A* and DWA fusion method across static and dynamic scenarios. ROS then connected mapping, sensing, navigation, planning, and STM32 motion control for physical validation.</p>
         </div>
         <div class="followme-route" aria-label="System data flow">
           <article><span>01 · Sense</span><h3>LiDAR · IMU · UWB</h3><p>Observe the environment, robot motion, target bearing, and target distance.</p></article>
@@ -68,7 +68,7 @@
           <i aria-hidden="true">→</i>
           <article><span>03 · Plan</span><h3>A* global · DWA local</h3><p>Generate an efficient global route and react to nearby static or moving obstacles.</p></article>
           <i aria-hidden="true">→</i>
-          <article><span>04 · Act</span><h3>Ackermann control</h3><p>Convert velocity commands into steering and encoder-based closed-loop drive control.</p></article>
+          <article><span>04 · Act</span><h3>Motion control</h3><p>Convert navigation commands into encoder-based closed-loop drive control through the STM32 controller.</p></article>
         </div>
       </div>
 
@@ -80,15 +80,15 @@
             <p>The final platform supplied stable steering, sensing coverage, onboard computing, and repeatable motion for quantitative evaluation.</p>
             <div class="followme-specs">
               <span><strong>Jetson Orin NX</strong>ROS and algorithm execution</span>
-              <span><strong>STM32F407</strong>Steering and drive control</span>
+              <span><strong>STM32 drive board</strong>Motor control</span>
               <span><strong>16-line LiDAR + IMU</strong>Obstacle and motion sensing</span>
               <span><strong>2 UWB receivers + 1 tag</strong>Target bearing and distance</span>
-              <span><strong>Ackermann chassis</strong>Trajectory execution</span>
+              <span><strong>Mobile-robot platform</strong>Trajectory execution and physical validation</span>
               <span><strong>Wheel encoders</strong>Closed-loop speed feedback</span>
             </div>
           </div>
           <div class="gallery gallery-contained followme-platform-photo">
-            <figure><img loading="lazy" src="../assets/followme-corridor-test.jpg" alt="Ackermann mobile robot during an indoor navigation test"><figcaption>Integrated research platform during an indoor navigation and obstacle-layout test.</figcaption></figure>
+            <figure><img loading="lazy" src="../assets/followme-corridor-test.jpg" alt="ROS mobile robot during an indoor navigation test"><figcaption>Integrated ROS platform during an indoor navigation and obstacle-layout test.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -97,7 +97,7 @@
         <div class="section-heading">
           <div class="eyebrow">Planning algorithms</div>
           <h2>Planning and following</h2>
-          <p>A* supplied global key nodes; DWA evaluated local, collision-free trajectories while remaining consistent with the global route.</p>
+          <p>The improved A* and DWA fusion method was developed in MATLAB: A* supplied global key nodes, while DWA evaluated local collision-free trajectories under global-route guidance.</p>
         </div>
         <div class="detail-grid">
           <article class="detail-panel compact-panel">
@@ -111,12 +111,12 @@
           </article>
           <article class="detail-panel compact-panel">
             <h3>Improved DWA local planning</h3>
-            <p>The team added a target-distance term and dynamically adjusted obstacle-avoidance weights. Open space favored efficient forward motion; obstacle proximity increased the emphasis on safety and clearance.</p>
+            <p>The improved evaluation function combines heading, obstacle clearance, and speed under global-route guidance, enabling local active obstacle avoidance without losing the overall path direction.</p>
             <div class="chips"><span class="chip">Heading alignment</span><span class="chip">Obstacle clearance</span><span class="chip">Motion speed</span><span class="chip">Route consistency</span></div>
           </article>
         </div>
         <div class="gallery gallery-contained followme-planning-figure">
-          <figure><img loading="lazy" src="../assets/followme-astar-planning-demo.svg" alt="Reproducible A-star path-planning output generated from the public implementation"><figcaption>Reproducible A* planning output generated from the public reference implementation. It demonstrates the inspectable algorithm logic and is not presented as a historical RViz screenshot.</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/followme-astar-planning-demo.svg" alt="Reproducible A-star path-planning output generated from the public implementation"><figcaption>Reproducible A* planning output illustrating target-oriented search, obstacle-aware cost adjustment, and redundant-node removal.</figcaption></figure>
         </div>
         <div class="result-strip">
           <div><strong>−51.98%</strong><span>Explored nodes</span></div>
@@ -145,7 +145,7 @@
         <div class="section-heading">
           <div class="eyebrow">Physical validation</div>
           <h2>Experimental results</h2>
-          <p>The final evaluation separates four questions: whether target localization is smoother, navigation is repeatable, following distance remains controlled, and the robot can continue tracking around a moving obstacle.</p>
+          <p>Following the MATLAB studies, the ROS platform was used to validate Gmapping-based environment mapping, repeated navigation, target following, and static/dynamic obstacle avoidance.</p>
         </div>
         <div class="gallery gallery-contained followme-evidence-chart">
           <figure><img loading="lazy" src="../assets/followme-validation-summary.svg" alt="English summary chart of UWB trajectory smoothing and following-distance stability"><figcaption>Experiment summary recreated from measured results; no illustrative or simulated values are used.</figcaption></figure>
@@ -186,20 +186,7 @@
           <figure><img loading="lazy" src="../assets/followme-final-experiment.jpg" alt="Integrated mobile robot in an indoor experiment layout"><figcaption>Indoor experiment layout used for system-level validation.</figcaption></figure>
           <figure><img loading="lazy" src="../assets/followme-static-avoidance.jpg" alt="Integrated mobile robot performing an obstacle-avoidance test"><figcaption>Physical obstacle-avoidance test on the integrated mobile platform.</figcaption></figure>
         </div>
-      </div>
-
-      <div class="container detail-section detail-grid application-transfer-section" id="application">
-        <div class="detail-panel compact-panel">
-          <div class="eyebrow">Application platform</div>
-          <h2>Differential-drive shopping-cart prototype</h2>
-          <p>After the sensing, planning, following, and control workflow had been validated on the Ackermann research platform, the team applied the system to a differential-drive shopping-cart prototype.</p>
-          <p>This stage adapted motion commands to differential steering and integrated the motorized drive, LiDAR, onboard computing, power supply, and controllers within the shopping-cart structure. The cart is the application platform; the quantitative results above were obtained on the Ackermann research platform.</p>
-          <div class="chips"><span class="chip">Differential drive</span><span class="chip">Sensor placement</span><span class="chip">Onboard computing</span><span class="chip">Hardware packaging</span></div>
-        </div>
-        <div class="gallery gallery-contained application-media-gallery">
-          <figure><img loading="lazy" src="../assets/followme-prototype.png" alt="Differential-drive shopping-cart application prototype"><figcaption>Differential-drive shopping-cart prototype used for system and hardware integration.</figcaption></figure>
-          <figure><img loading="lazy" src="../assets/followme-lidar-integration.jpg" alt="LiDAR installed on the shopping-cart application prototype"><figcaption>LiDAR mounting and structural integration on the shopping-cart application prototype.</figcaption></figure>
-        </div>
+        <p class="status">Compared with the traditional fused planner, physical tests reduced path length and runtime by 1.34% and 17.88% in the static-obstacle scene, and by 5.70% and 20.84% in the dynamic-obstacle scene.</p>
       </div>
 
       <div class="container detail-section detail-grid" id="links">
@@ -215,8 +202,8 @@
         </div>
         <aside class="detail-panel compact-panel">
           <h3>Code and project scope</h3>
-          <p>The physical system used ROS/C++, a C++ UWB serial driver, and STM32 chassis control. The public repository provides compact Python reconstructions of the planning logic and regression tests so the algorithms are easy to inspect; it does not claim to contain the archived ROS packages or chassis firmware.</p>
-          <p>The quantitative results come from the Ackermann research platform. The validated workflow was subsequently applied to the differential-drive shopping-cart prototype.</p>
+          <p>The project combined MATLAB planning experiments with ROS/C++ sensing and navigation integration, a C++ UWB serial node, and STM32 motion control. The public repository provides executable reference implementations and regression tests for the core planning methods.</p>
+          <p>The reported evidence separates MATLAB simulation results from ROS-platform physical experiments.</p>
           <p><a class="project-link" href="https://github.com/zr057/follow-me-shopping-robot">Explore the GitHub repository</a></p>
         </aside>
       </div>
