@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Rong Zhang's cross-rate lithium-ion battery SOH research: high-rate pouch-cell experiments, transfer learning, GJO-TCN-Transformer modeling, and cross-battery evaluation.">
   <title>Cross-Rate Battery SOH Prediction | Rong Zhang</title>
-  <link rel="stylesheet" href="../styles.css?v=projects-github-2026-12">
+  <link rel="stylesheet" href="../styles.css?v=projects-github-2026-12-v2">
 </head>
 <body class="project-page-body">
   <header class="site-header">
     <nav class="nav" aria-label="Primary navigation">
       <a class="brand" href="../index.html">Rong Zhang</a>
-      <div class="nav-links"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#publication">Publication</a></div>
+      <div class="nav-links"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#links">Links</a></div>
     </nav>
   </header>
 
@@ -64,7 +64,7 @@
         </aside>
       </div>
 
-      <div id="experiment" class="container detail-section">
+      <div id="method" class="container detail-section">
         <div class="section-heading">
           <div class="eyebrow">Experimental evidence</div>
           <h2>Experimental dataset</h2>
@@ -95,7 +95,7 @@
         </div>
       </div>
 
-      <div id="method" class="container detail-section">
+      <div class="container detail-section">
         <div class="section-heading">
           <div class="eyebrow">Modeling workflow</div>
           <h2>Method</h2>
@@ -133,12 +133,6 @@
           <h2>Results</h2>
           <p>The proposed GJO-TCN-Transformer reported the lowest MAE, RMSE, and MAPE among the three compared models in all four transfer settings.</p>
         </div>
-        <div class="evidence-flow" aria-label="Evaluation evidence structure">
-          <article><span>01 · Protocol</span><strong>Four train-to-test transfer directions</strong></article>
-          <article><span>02 · Evidence</span><strong>Measured and predicted full-life SOH trajectories</strong></article>
-          <article><span>03 · Metrics</span><strong>MAE, RMSE, and MAPE for every direction</strong></article>
-          <article><span>04 · Conclusion</span><strong>Consistent accuracy across target cells</strong></article>
-        </div>
         <div class="table-wrap">
           <table class="data-table results-table">
             <thead><tr><th>Fine-tuning cell → prediction cell</th><th>MAE (%)</th><th>RMSE (%)</th><th>MAPE (%)</th></tr></thead>
@@ -157,41 +151,26 @@
         <div class="section-heading">
           <div class="eyebrow">Prediction evidence</div>
           <h3>Prediction trajectories</h3>
-          <p>Each plot compares the proposed model with TCN-Transformer and Transformer baselines against the measured SOH trajectory.</p>
+          <p>The table above reports all four transfer directions. These two representative trajectories show the highest- and lowest-MAPE cases.</p>
         </div>
         <img class="plot-legend" src="../assets/battery-soh-legend.png" alt="Legend for SOH prediction plots">
         <div class="gallery two gallery-contained prediction-gallery">
-          <figure><img loading="lazy" src="../assets/battery-soh-result.png" alt="SOH prediction from Battery 1 to Battery 2"><figcaption>Fine-tune on Battery 1 · Predict Battery 2</figcaption></figure>
           <figure><img loading="lazy" src="../assets/battery-soh-b1-b3.png" alt="SOH prediction from Battery 1 to Battery 3"><figcaption>Fine-tune on Battery 1 · Predict Battery 3</figcaption></figure>
-          <figure><img loading="lazy" src="../assets/battery-soh-b2-b1.png" alt="SOH prediction from Battery 2 to Battery 1"><figcaption>Fine-tune on Battery 2 · Predict Battery 1</figcaption></figure>
           <figure><img loading="lazy" src="../assets/battery-soh-b3-b1.png" alt="SOH prediction from Battery 3 to Battery 1"><figcaption>Fine-tune on Battery 3 · Predict Battery 1</figcaption></figure>
         </div>
       </div>
 
-      <div id="scope" class="container detail-section detail-grid">
+      <div id="links" class="container detail-section detail-grid">
         <div class="detail-panel compact-panel">
-          <div class="eyebrow">Research contribution</div>
-          <h3>Research contribution</h3>
-          <ul>
-            <li>Multi-source pre-training can support cross-rate, cross-cell transfer.</li>
-            <li>Local and long-range temporal modeling are combined in one architecture.</li>
-            <li>Target-domain optimization supports adaptation with limited labeled data.</li>
-            <li>Performance is checked across four train-to-test cell directions.</li>
-          </ul>
+          <h3>Publication and DOI</h3>
+          <p><strong>Rong Zhang</strong>, Xilong Li, and Hai Wang. “Health Prediction of Lithium-ion Batteries via Cross-Rate Transfer Learning Based on a TCN-Transformer Model.” <em>Journal of The Electrochemical Society</em>, Accepted Manuscript published online on 16 Dec 2026.</p>
+          <p><a class="project-link" href="https://doi.org/10.1149/1945-7111/aecfb5">DOI: 10.1149/1945-7111/aecfb5</a></p>
         </div>
         <aside class="detail-panel compact-panel">
-          <div class="eyebrow">Reproducibility</div>
-          <h3>Public scope and boundaries</h3>
-          <p>Selected MATLAB scripts cover the proposed architecture, baseline models, GJO functions, evaluation utilities, and plotting workflow.</p>
-          <p class="status">Raw laboratory data, third-party datasets, trained weights, and the research code are not distributed through this public page. The page therefore documents the methodology and reported evidence rather than offering full end-to-end reproduction.</p>
+          <h3>Public scope</h3>
+          <p>The page documents the experimental design, transfer protocol, model structure, and reported evidence. The accepted manuscript is available through the DOI under the publisher's access terms.</p>
+          <p class="status">Research code, raw laboratory data, third-party datasets, and trained weights are not publicly released. Additional reproducibility material may be shared for academic review subject to advisor approval and data-use restrictions.</p>
         </aside>
-      </div>
-
-      <div class="container detail-section publication-note" id="publication">
-        <div class="eyebrow">Publication status</div>
-        <h3>Publication</h3>
-        <p><strong>Rong Zhang</strong>, Xilong Li, and Hai Wang. “Health Prediction of Lithium-ion Batteries via Cross-Rate Transfer Learning Based on a TCN-Transformer Model.” <em>Journal of The Electrochemical Society</em>, Accepted Manuscript published online on 16 Dec 2026. <a href="https://doi.org/10.1149/1945-7111/aecfb5">https://doi.org/10.1149/1945-7111/aecfb5</a></p>
-        <p class="status"><strong>Access and reproducibility:</strong> The Accepted Manuscript was published online on 16 Dec 2026 through subscription access (non-open access). Research code and experimental data are not publicly released. Reproducibility materials may be shared with faculty members for academic review upon reasonable request, subject to advisor approval and data-use restrictions.</p>
       </div>
     </section>
   </main>
