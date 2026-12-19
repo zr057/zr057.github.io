@@ -47,7 +47,7 @@
       <div class="container">
         <div class="eyebrow">Selected work</div>
         <h2>Research and engineering projects</h2>
-        <p class="section-intro">Each project page is organized around the research question, method, evidence, and my contribution.</p>
+        <p class="section-intro">Each project page presents the technical objective, methods, individual contribution, and supporting evidence.</p>
 
         <div class="project-list">
           <article class="project-card">
@@ -56,10 +56,10 @@
             </div>
             <div class="project-content">
               <div class="project-meta">Battery health · Research manuscript</div>
-              <h3>Cross-Rate Lithium-Ion Battery SOH Prediction</h3>
-              <p><strong>Research question:</strong> Can degradation knowledge learned from public cells transfer to self-collected high-rate pouch-cell data with limited target labels?</p>
-              <p class="contribution"><strong>My role:</strong> experiments, feature engineering, model development, transfer validation, and first-author manuscript preparation.</p>
-              <p class="project-result"><strong>Key result</strong><span>0.319–0.444% MAPE across four cross-battery transfer settings</span></p>
+              <h3>Health Prediction of Lithium-ion Batteries via Cross-Rate Transfer Learning Based on a TCN-Transformer Model</h3>
+              <p>Conducted full-life high-rate aging tests on three commercial pouch cells and integrated the target-domain data with NASA, CALCE, and XJTU datasets.</p>
+              <p class="contribution">Developed degradation-sensitive health features and a GJO-TCN-Transformer pre-training/fine-tuning framework.</p>
+              <p class="project-result"><strong>Result</strong><span>0.319–0.444% MAPE across four transfer settings and a resulting first-author publication</span></p>
               <div class="project-tags-label">Tools &amp; methods</div>
               <div class="project-tags">
                 <span class="tag">Transfer learning</span>
@@ -80,8 +80,8 @@
             <div class="project-content">
               <div class="project-meta">Mobile robotics · Planning and control</div>
               <h3>Multimodal Autonomous Following Shopping Cart</h3>
-              <p><strong>Research question:</strong> How can a mobile robot follow a moving person reliably under noisy UWB measurements, dynamic obstacles, and Ackermann steering constraints?</p>
-              <p class="contribution"><strong>My role:</strong> project lead; planning development, system integration, physical testing, and quantitative analysis.</p>
+              <p>Led a five-member team to develop and validate a multimodal target-following system on a Jetson-based Ackermann mobile robot.</p>
+              <p class="contribution">Integrated UWB localization, variable-step Kalman filtering, improved A* and DWA planning, and STM32 chassis control.</p>
               <p class="project-result"><strong>Physical test</strong><span>Mean following distance: 1.39 m, within the intended 1.0–1.5 m range</span></p>
               <div class="project-tags-label">Tools &amp; methods</div>
               <div class="project-tags">
@@ -102,9 +102,10 @@
             </div>
             <div class="project-content">
               <div class="project-meta">Electrified vehicles · Control and optimization</div>
-              <h3>PHEV Energy and Thermal Management</h3>
-              <p><strong>Engineering question:</strong> How should fuel use, battery SOC, and temperature be coordinated under the same PHEV driving demand?</p>
-              <p class="contribution"><strong>My role:</strong> vehicle and component modeling, controller implementation, parameter studies, evaluation, and visualization.</p>
+              <h3>Coordinated Energy and Battery Thermal Management for a PHEV</h3>
+              <p>Independently built a Python simulation linking CLTC-P road load, component efficiency, battery SOC, heat generation, active cooling, and temperature evolution.</p>
+              <p class="contribution">Implemented CD-CS, ECMS, Thermal ECMS, parameter studies, and a separate offline dynamic-programming benchmark.</p>
+              <p class="project-result"><strong>Online comparison</strong><span>Thermal ECMS reported the lowest peak battery temperature: 35.0°C</span></p>
               <div class="project-tags-label">Tools &amp; methods</div>
               <div class="project-tags">
                 <span class="tag">ECMS</span>
