@@ -551,9 +551,11 @@ section { padding: 72px 0; }
 .followme-specs span { padding: 13px 14px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); font-size: .86rem; }
 .followme-specs strong { display: block; margin-bottom: 3px; color: var(--navy); }
 .followme-platform-photo figure { height: 100%; }
-.followme-platform-photo img { height: 390px; object-fit: contain; background: #eef3f6; }
-.followme-evidence-chart img { max-height: none; }
-.followme-planning-figure img { max-height: 560px; background: #f6f8fa; }
+.followme-platform-photo img { height: 320px; object-fit: contain; background: #eef3f6; }
+.followme-evidence-chart { width: min(100%, 820px); margin: 20px auto 0; }
+.followme-evidence-chart img { height: 320px; object-fit: contain; background: #eef3f6; }
+.followme-planning-figure { width: min(100%, 760px); margin: 20px auto 0; }
+.followme-planning-figure img { max-height: 430px; object-fit: contain; background: #f6f8fa; }
 .application-media-gallery img { height: 300px; object-fit: contain; background: #eef3f6; }
 .plot-legend { display: block; width: min(100%, 700px); margin: 0 auto 22px; }
 .prediction-gallery img { aspect-ratio: 4 / 3; max-height: none; object-fit: contain; }

@@ -116,7 +116,7 @@
           </article>
         </div>
         <div class="gallery gallery-contained followme-planning-figure">
-          <figure><img loading="lazy" src="../assets/followme-astar-comparison-30x30-en.png" alt="Original MATLAB comparison of baseline and improved A-star paths on a 30 by 30 grid map"><figcaption>Original English MATLAB result from the project materials: baseline A* (red) and improved A* (green) on the 30×30 grid map.</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/followme-astar-comparison-45x45-en.png" alt="Original MATLAB comparison of baseline and improved A-star paths on a 45 by 45 grid map"><figcaption>Original English MATLAB result: baseline A* (red) and improved A* (green) on the 45×45 map, where the largest search-efficiency gain was observed.</figcaption></figure>
         </div>
         <div class="result-strip">
           <div><strong>−51.98%</strong><span>Explored nodes</span></div>
@@ -147,8 +147,9 @@
           <h2>Experimental results</h2>
           <p>Following the MATLAB studies, the ROS platform was used to validate Gmapping-based environment mapping, repeated navigation, target following, and static/dynamic obstacle avoidance.</p>
         </div>
-        <div class="gallery gallery-contained followme-evidence-chart">
-          <figure><img loading="lazy" src="../assets/followme-ros-improved-planner.png" alt="Original ROS visualization of the improved planner during obstacle avoidance"><figcaption>Original ROS experiment output from the project materials, showing the improved planner following the global route while avoiding local obstacles.</figcaption></figure>
+        <div class="gallery two gallery-contained followme-evidence-chart">
+          <figure><img loading="lazy" src="../assets/followme-ros-static-avoidance.png" alt="Original ROS output from the static obstacle-avoidance experiment"><figcaption>Static-obstacle experiment: obstacle regions and the executed collision-free path.</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/followme-ros-dynamic-avoidance.png" alt="Original ROS output from the dynamic obstacle-avoidance experiment"><figcaption>Dynamic-obstacle experiment: global-route guidance with local active avoidance.</figcaption></figure>
         </div>
         <div class="detail-grid embedded-section">
           <article class="detail-panel compact-panel">
@@ -181,10 +182,6 @@
             <h3>Dynamic obstacle avoidance</h3>
             <p><strong>Observation.</strong> A pedestrian entered the planned route while static obstacles remained present. The robot generated a collision-free detour, maintained target tracking, and continued following after passing the obstacle.</p>
           </article>
-        </div>
-        <div class="gallery two gallery-contained">
-          <figure><img loading="lazy" src="../assets/followme-final-experiment.jpg" alt="Integrated mobile robot in an indoor experiment layout"><figcaption>Indoor experiment layout used for system-level validation.</figcaption></figure>
-          <figure><img loading="lazy" src="../assets/followme-static-avoidance.jpg" alt="Integrated mobile robot performing an obstacle-avoidance test"><figcaption>Physical obstacle-avoidance test on the integrated mobile platform.</figcaption></figure>
         </div>
         <p class="status">Compared with the traditional fused planner, physical tests reduced path length and runtime by 1.34% and 17.88% in the static-obstacle scene, and by 5.70% and 20.84% in the dynamic-obstacle scene.</p>
       </div>
