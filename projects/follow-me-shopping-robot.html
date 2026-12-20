@@ -15,7 +15,7 @@
         <a class="back-link" href="../index.html#research">Back to projects</a>
         <div class="eyebrow">Mobile robotics · Multi-sensor localization · Motion planning</div>
         <h1>Multimodal Autonomous Following Shopping Cart</h1>
-        <p class="detail-lead">A team-built indoor mobile-robot system combining MATLAB path-planning studies with ROS-based mapping, navigation, target following, and active obstacle avoidance.</p>
+        <p class="detail-lead">An autonomous indoor mobile robot integrating target localization, global-local path planning, person following, and active obstacle avoidance.</p>
         <div class="detail-meta"><span>Undergraduate innovation project</span><span>Project lead</span><span>ROS mobile robotics</span></div>
         <div class="hero-actions">
           <a class="button" href="#system">View system</a>
@@ -29,7 +29,7 @@
         <div class="section-heading">
           <div class="eyebrow">Research-platform validation</div>
           <h2>Key results</h2>
-          <p>Planning performance was evaluated in MATLAB, followed by repeated navigation, following, and obstacle-avoidance experiments on a ROS mobile-robot platform.</p>
+          <p>Quantitative evaluation covers planning efficiency, target localization, repeated navigation, following stability, and active obstacle avoidance.</p>
         </div>
         <div class="result-strip">
           <div><strong>1.39 m</strong><span>Mean following distance · target 1.0–1.5 m</span></div>
@@ -59,7 +59,7 @@
         <div class="section-heading">
           <div class="eyebrow">System architecture</div>
           <h2>System and method</h2>
-          <p>MATLAB was used to develop and compare the improved A* and DWA fusion method across static and dynamic scenarios. ROS then connected mapping, sensing, navigation, planning, and STM32 motion control for physical validation.</p>
+          <p>The system connects LiDAR, IMU, and UWB sensing with target-state estimation, improved A*/DWA planning, ROS navigation, and STM32 motion control.</p>
         </div>
         <div class="followme-route" aria-label="System data flow">
           <article><span>01 · Sense</span><h3>LiDAR · IMU · UWB</h3><p>Observe the environment, robot motion, target bearing, and target distance.</p></article>
@@ -97,7 +97,7 @@
         <div class="section-heading">
           <div class="eyebrow">Planning algorithms</div>
           <h2>Planning and following</h2>
-          <p>The improved A* and DWA fusion method was developed in MATLAB: A* supplied global key nodes, while DWA evaluated local collision-free trajectories under global-route guidance.</p>
+          <p>Improved A* supplies global key nodes, while DWA evaluates local collision-free trajectories under global-route guidance.</p>
         </div>
         <div class="detail-grid">
           <article class="detail-panel compact-panel">
@@ -116,7 +116,7 @@
           </article>
         </div>
         <div class="gallery gallery-contained followme-planning-figure">
-          <figure><img loading="lazy" src="../assets/followme-astar-comparison-45x45-en.png" alt="Original MATLAB comparison of baseline and improved A-star paths on a 45 by 45 grid map"><figcaption>Original English MATLAB result: baseline A* (red) and improved A* (green) on the 45×45 map, where the largest search-efficiency gain was observed.</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/followme-astar-comparison-45x45-en.png" alt="Comparison of baseline and improved A-star paths on a 45 by 45 grid map"><figcaption>Baseline A* (red) and improved A* (green) on the 45×45 map, where the largest search-efficiency gain was observed.</figcaption></figure>
         </div>
         <div class="result-strip">
           <div><strong>−51.98%</strong><span>Explored nodes</span></div>
@@ -131,7 +131,7 @@
         <div class="section-heading">
           <div class="eyebrow">Autonomous following</div>
           <h3>Autonomous-following logic</h3>
-          <p>Two vehicle-mounted UWB receivers obtained signals from one target-worn tag. AoA/PDOA supplied relative bearing, module ranging supplied distance, and the front/rear arrangement extended directional coverage around the robot. The page does not treat this two-receiver setup as three-anchor TOA trilateration. LiDAR-based local planning remained active for unexpected obstacles.</p>
+          <p>Two vehicle-mounted UWB receivers and one target-worn tag provide relative bearing and distance. Variable-step Kalman filtering stabilizes the target state, while LiDAR-based local planning handles unexpected obstacles.</p>
         </div>
         <div class="process-grid">
           <article class="process-step"><span>01</span><h3>Acquire &amp; filter</h3><p>Match the tag, solve bearing and distance, then smooth the target state with variable-step Kalman filtering.</p></article>
@@ -145,11 +145,11 @@
         <div class="section-heading">
           <div class="eyebrow">Physical validation</div>
           <h2>Experimental results</h2>
-          <p>Following the MATLAB studies, the ROS platform was used to validate Gmapping-based environment mapping, repeated navigation, target following, and static/dynamic obstacle avoidance.</p>
+          <p>Physical tests evaluate Gmapping-based environment mapping, repeated navigation, target following, and static/dynamic obstacle avoidance.</p>
         </div>
         <div class="gallery two gallery-contained followme-evidence-chart">
-          <figure><img loading="lazy" src="../assets/followme-ros-static-avoidance.png" alt="Original ROS output from the static obstacle-avoidance experiment"><figcaption>Static-obstacle experiment: obstacle regions and the executed collision-free path.</figcaption></figure>
-          <figure><img loading="lazy" src="../assets/followme-ros-dynamic-avoidance.png" alt="Original ROS output from the dynamic obstacle-avoidance experiment"><figcaption>Dynamic-obstacle experiment: global-route guidance with local active avoidance.</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/followme-ros-static-avoidance.png" alt="ROS output from the static obstacle-avoidance experiment"><figcaption>Static-obstacle experiment: obstacle regions and the executed collision-free path.</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/followme-ros-dynamic-avoidance.png" alt="ROS output from the dynamic obstacle-avoidance experiment"><figcaption>Dynamic-obstacle experiment: global-route guidance with local active avoidance.</figcaption></figure>
         </div>
         <div class="detail-grid embedded-section">
           <article class="detail-panel compact-panel">
@@ -198,9 +198,8 @@
           </ul>
         </div>
         <aside class="detail-panel compact-panel">
-          <h3>Code and project scope</h3>
-          <p>The project combined MATLAB planning experiments with ROS/C++ sensing and navigation integration, a C++ UWB serial node, and STM32 motion control. The public repository provides executable reference implementations and regression tests for the core planning methods.</p>
-          <p>The reported evidence separates MATLAB simulation results from ROS-platform physical experiments.</p>
+          <h3>Implementation</h3>
+          <p>The implementation combines improved A*/DWA planning, ROS/C++ sensing and navigation, a C++ UWB serial node, and STM32 closed-loop motion control. The repository includes runnable planning code and regression tests.</p>
           <p><a class="project-link" href="https://github.com/zr057/follow-me-shopping-robot">Explore the GitHub repository</a></p>
         </aside>
       </div>
