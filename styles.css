@@ -571,8 +571,15 @@ section { padding: 72px 0; }
 .followme-planning-figure { width: min(100%, 760px); margin: 20px auto 0; }
 .followme-planning-figure img { max-height: 430px; object-fit: contain; background: #f6f8fa; }
 .application-media-gallery img { height: 300px; object-fit: contain; background: #eef3f6; }
-.plot-legend { display: block; width: min(100%, 700px); margin: 0 auto 22px; }
+.plot-legend {
+  display: block;
+  width: min(68%, 520px);
+  height: auto;
+  margin: 2px auto 14px;
+}
+.prediction-gallery { gap: 14px; }
 .prediction-gallery img { aspect-ratio: 4 / 3; max-height: none; object-fit: contain; }
+.prediction-gallery figcaption { padding: 10px 14px; font-size: .86rem; }
 .publication-note { border-left: 4px solid var(--blue); }
 .publication-note p { margin-bottom: 0; }
 
@@ -742,6 +749,7 @@ section { padding: 72px 0; }
   .project-facts div:last-child { border-bottom: 0; }
   .result-strip { grid-template-columns: 1fr; }
   .followme-route, .followme-specs { grid-template-columns: 1fr; }
+  .plot-legend { width: min(100%, 520px); margin-bottom: 12px; }
   .result-strip div, .result-strip div:nth-child(2) { padding: 10px 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.18); }
   .result-strip div:last-child { border-bottom: 0; }
 }
