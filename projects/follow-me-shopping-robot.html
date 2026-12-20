@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="FollowMe autonomous shopping-cart research project by Rong Zhang: multi-sensor localization, path planning, autonomous following, and dynamic obstacle avoidance.">
   <title>FollowMe Autonomous Shopping Cart | Rong Zhang</title>
-  <link rel="stylesheet" href="../styles.css?v=projects-github-2026-12-v3">
+  <link rel="stylesheet" href="../styles.css?v=projects-github-2026-12-v4">
 </head>
 <body class="project-page-body">
   <header class="site-header"><nav class="nav"><a class="brand" href="../index.html">Rong Zhang</a><div class="nav-links"><a href="#overview">Overview</a><a href="#system">Method</a><a href="#validation">Results</a><a href="#links">Links</a></div></nav></header>
@@ -37,28 +37,27 @@
           <div><strong>9</strong><span>Measured UWB trajectories</span></div>
           <div><strong>10</strong><span>Repeated navigation trials</span></div>
         </div>
-        <p class="status">Evidence at a glance: nine UWB trajectory measurements, ten repeated navigation trials, a physical target-following test, and dynamic-obstacle experiments.</p>
       </div>
 
-      <div class="container detail-section detail-grid" id="overview">
-        <div class="detail-panel compact-panel">
-          <div class="eyebrow">Research question</div>
-          <h3>Research question</h3>
-          <p>The target moves continuously, UWB measurements fluctuate, and indoor obstacles change the available route. The project therefore connects target-state estimation, global-local planning, obstacle avoidance, and motion control rather than evaluating each module in isolation.</p>
-          <p>My role focused on technical-route coordination, path-planning development, system integration, physical testing, and quantitative analysis within a five-member team.</p>
+      <div class="container detail-section detail-grid followme-overview-grid" id="overview">
+        <div class="followme-overview-copy">
+          <h2>Project overview</h2>
+          <p>The project develops an indoor autonomous following system that tracks a moving person, maintains a safe following distance, and avoids static and dynamic obstacles.</p>
+          <p>UWB provides target bearing and range; LiDAR and IMU support environmental and motion sensing. Variable-step Kalman filtering stabilizes the target estimate, improved A* and DWA coordinate global-local planning, and the STM32 controller executes closed-loop differential-drive motion.</p>
+          <p><strong>My contribution:</strong> project coordination, path-planning development, system integration, physical testing, and quantitative analysis within a five-member team.</p>
           <div class="chips">
-            <span class="chip">Motorized drive</span><span class="chip">LiDAR</span><span class="chip">Embedded control</span><span class="chip">ROS</span>
+            <span class="chip">UWB AoA/PDOA</span><span class="chip">Kalman filtering</span><span class="chip">Improved A* + DWA</span><span class="chip">ROS + STM32</span>
           </div>
         </div>
-        <div class="gallery gallery-contained">
-          <figure><img src="../assets/followme-final-platform.jpg" alt="ROS mobile robot used for physical validation"><figcaption>ROS mobile-robot platform used to validate autonomous navigation, target following, and obstacle avoidance.</figcaption></figure>
+        <div class="gallery gallery-contained followme-overview-photo">
+          <figure><img src="../assets/followme-final-platform.jpg" alt="ROS mobile robot used for physical validation"><figcaption>Final experimental platform for autonomous navigation, target following, and obstacle avoidance.</figcaption></figure>
         </div>
       </div>
 
       <div class="container detail-section" id="system">
         <div class="section-heading">
           <div class="eyebrow">System architecture</div>
-          <h2>System and method</h2>
+          <h2>Perception-to-control pipeline</h2>
           <p>The system connects LiDAR, IMU, and UWB sensing with target-state estimation, improved A*/DWA planning, ROS navigation, and STM32 motion control.</p>
         </div>
         <div class="followme-route" aria-label="System data flow">
@@ -76,8 +75,8 @@
         <div class="detail-grid followme-platform-grid">
           <div>
             <div class="eyebrow">Final experimental platform</div>
-            <h3>Research platform</h3>
-            <p>The final platform supplied stable steering, sensing coverage, onboard computing, and repeatable motion for quantitative evaluation.</p>
+            <h3>Hardware and software stack</h3>
+            <p>The platform combines onboard computing, multi-sensor perception, ROS navigation, and embedded differential-drive control.</p>
             <div class="followme-specs">
               <span><strong>Jetson Orin NX</strong>ROS and algorithm execution</span>
               <span><strong>STM32 drive board</strong>Motor control</span>
@@ -96,7 +95,7 @@
       <div class="container detail-section" id="planning">
         <div class="section-heading">
           <div class="eyebrow">Planning algorithms</div>
-          <h2>Planning and following</h2>
+          <h2>Global-local motion planning</h2>
           <p>Improved A* supplies global key nodes, while DWA evaluates local collision-free trajectories under global-route guidance.</p>
         </div>
         <div class="detail-grid">
@@ -124,7 +123,7 @@
           <div><strong>−53.09%</strong><span>Cumulative turning angle</span></div>
           <div><strong>−1.26%</strong><span>Average path length</span></div>
         </div>
-        <p class="status">The percentages above are averages across the reported 15×15, 30×30, and 45×45 maps. In the 45×45 case specifically, explored nodes decreased from 785 to 202 (−74.27%), runtime from 0.1321 s to 0.0473 s, and cumulative turning angle from 540° to 218.68°.</p>
+        <p class="status">Across the 15×15, 30×30, and 45×45 maps, the improved planner reduced search effort and turning complexity while maintaining comparable path length. On the 45×45 map, explored nodes decreased from 785 to 202, runtime from 0.1321 s to 0.0473 s, and cumulative turning angle from 540° to 218.68°.</p>
       </div>
 
       <div class="container detail-section">
